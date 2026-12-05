@@ -1,0 +1,6 @@
+{
+  "name": "Big Bite Fastfood",
+  "description": "Big Bite Fastfood in Sharaqpur Khurd, Kot Abdul Malik — Midnight Feast Zinger Burgers, Shawarma, Paratha Rolls, Crown Crust Pizzas & Deals with instant WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

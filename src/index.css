@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #050507;
+  --color-charcoal: #0c0c10;
+  --color-surface: #121218;
+  --color-neon-red: #ff1e2d;
+  --color-crimson: #dc1424;
+}
+
+@layer base {
+  html {
+    background-color: #050507;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050507;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050507;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #23232c;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff1e2d;
+  }
+}
+
+/* Smooth cinematic animations */
+@keyframes heroZoomIn {
+  0% {
+    transform: scale(1.08);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes burgerBreath {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.028) translateY(-6px);
+  }
+}
+
+@keyframes floatIngredientSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(4deg);
+  }
+}
+
+@keyframes floatIngredientReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 10px rgba(255, 30, 45, 0.75));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 22px rgba(255, 30, 45, 0.98));
+  }
+}
+
+@keyframes neonDash {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroZoomIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-burger-breath {
+  animation: burgerBreath 7s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatIngredientSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatIngredientReverse 6.4s ease-in-out infinite;
+}
+
+.animate-neon-pulse {
+  animation: neonPulse 3.6s ease-in-out infinite;
+}
+
+.animate-neon-trail {
+  stroke-dasharray: 180 60;
+  animation: neonDash 9s linear infinite;
+}
+
+.hero-burger-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 34%,
+    rgba(0, 0, 0, 0.45) 43%,
+    rgba(0, 0, 0, 0.95) 51%,
+    #000000 58%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 34%,
+    rgba(0, 0, 0, 0.45) 43%,
+    rgba(0, 0, 0, 0.95) 51%,
+    #000000 58%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-burger-mask {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 20%,
+      #000000 40%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 20%,
+      #000000 40%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-zoom,
+  .animate-burger-breath,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-neon-pulse,
+  .animate-neon-trail {
+    animation: none !important;
+  }
+}
